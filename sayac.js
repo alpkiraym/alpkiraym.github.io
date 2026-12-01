@@ -3,6 +3,7 @@
    - Ders adı adresin ilk klasöründen alınır (/mecelle/ → mecelle, ana sayfa → ana).
    - Her tarayıcı oturumunda site için bir kez, her ders için de ayrıca bir kez sayılır.
    - Sayfa açık durdukça "şu an çevrimiçi" listesinde (hangi derste olduğuyla) görünür, kapanınca düşer.
+   - "Bu hafta" pazartesiden, "bu ay" ayın 1'inden itibaren sayılır (İstanbul saati).
    - Ana sayfa: #ziyaretci şeridi + ders kartı/simgelerinde çevrimiçi rozeti (hep görünür; 0 iken soluk) (+ masaüstü kartta haftalık ziyaret).
    - Dersler: sayfanın en sonunda (içerik bitince) o dersin rakamları; alt çubuğa dokunulmaz.
    - Önizleme: adres sonuna ?sayac=demo → Firebase'e bağlanmadan örnek rakamlar.
@@ -17,6 +18,13 @@ const DEMO = /[?&]sayac=demo/.test(location.search);
 const DERS = (location.pathname.split('/')[1] || 'ana').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30) || 'ana';
 
 const fmt = (n) => Number(n || 0).toLocaleString('tr-TR');
+function takvim(bugun) { // takvime göre: hafta pazartesi, ay ayın 1'inde başlar
+  const d = new Date(bugun + 'T12:00:00Z');
+  const geri = (d.getUTCDay() + 6) % 7; // pazartesiden bu yana geçen gün
+  const hafta = new Date(d.getTime() - geri * 864e5).toISOString().slice(0, 10);
+  const ay = bugun.slice(0, 8) + '01';
+  return { hafta, ay, ilk: hafta < ay ? hafta : ay };
+}
 function gun(ofs) { // İstanbul saatine göre YYYY-AA-GG
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' })
     .format(new Date(Date.now() - (ofs || 0) * 864e5));
@@ -114,7 +122,7 @@ if (DEMO) {
     const db = getDatabase(initializeApp({ databaseURL: URL_DB }, 'sayac'));
     const art = (n) => (n || 0) + 1;
     const hata = () => {};
-    const bugun = gun(), hafta = gun(6), ay = gun(29);
+    const bugun = gun(), { hafta, ay, ilk } = takvim(bugun);
 
     // 1) Sayım: site için oturumda bir kez, her ders için de oturumda bir kez
     if (ss('ga_sayac') !== '1') {
@@ -141,9 +149,9 @@ if (DEMO) {
     });
 
     // 3) Gösterim
-    const gunTopla = (yol, fn) => onValue(query(ref(db, yol), orderByKey(), startAt(ay)), (s) => {
+    const gunTopla = (yol, fn) => onValue(query(ref(db, yol), orderByKey(), startAt(ilk)), (s) => {
       let h = 0, a = 0;
-      s.forEach((c) => { const v = c.val() || 0; a += v; if (c.key >= hafta) h += v; });
+      s.forEach((c) => { const v = c.val() || 0; if (c.key >= ay) a += v; if (c.key >= hafta) h += v; });
       fn(h, a);
     });
     if (ANA) {
