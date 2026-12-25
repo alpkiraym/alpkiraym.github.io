@@ -34,14 +34,14 @@ function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k);
 /* ---------- Görünüm ---------- */
 const CSS = `
 .zy-rz[hidden],.zy-hf[hidden],.zy-alt[hidden]{display:none!important}
-.zy-rz{position:absolute;right:-6px;bottom:-6px;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 6px;border-radius:999px;background:#fff;color:#1f5a45;font:700 .72rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
+.zy-rz{position:absolute;right:-6px;bottom:-6px;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 6px;border-radius:999px;background:var(--g-card,#fff);color:var(--g-pri,#1f5a45);font:700 .72rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
 .zy-rz i,.zy-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 2px rgba(47,163,107,.2);animation:zyN 2s ease-in-out infinite}
 @keyframes zyN{50%{box-shadow:0 0 0 4px rgba(47,163,107,0)}}
-.zy-rz.zy-bos{background:#ece7dc;color:#8a8f86;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.zy-rz.zy-bos{background:var(--g-card,#ece7dc);color:var(--g-mut,#8a8f86);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .zy-rz.zy-bos i{background:#a9ada6;box-shadow:none;animation:none}
-.app .facts .zy-hf{background:#e4efe8;color:#1f5a45}
-.zy-alt{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:28px auto 6px;padding:12px 16px 4px;max-width:900px;border-top:1px solid #e3dccb;font:.78rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;color:#6b7068;font-variant-numeric:tabular-nums;text-align:center}
-.zy-alt b{color:#1f5a45;font-weight:600}
+.app .facts .zy-hf{background:var(--g-soft,#e4efe8);color:var(--g-pri,#1f5a45)}
+.zy-alt{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:28px auto 6px;padding:12px 16px 4px;max-width:900px;border-top:1px solid var(--g-line,#e3dccb);font:.78rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;color:var(--g-mut,#6b7068);font-variant-numeric:tabular-nums;text-align:center}
+.zy-alt b{color:var(--g-pri,#1f5a45);font-weight:600}
 .zy-alt .s{opacity:.5}
 @media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1440px){
  .zy-rz{right:-4px;bottom:-4px;font-size:.78rem;padding:4px 8px 4px 7px}
@@ -114,7 +114,7 @@ if (DEMO) {
   } else {
     altYaz('simdi', 3); altYaz('hafta', 85); altYaz('ay', 310); altYaz('toplam', 1240);
   }
-} else {
+} else if (window.top === window) { // Tekrar ekranının görünmeyen çerçevesi ziyaret sayılmaz
   try {
     const { initializeApp } = await import(SDK + 'firebase-app.js');
     const { getDatabase, ref, runTransaction, set, onDisconnect, onValue, query, orderByKey, startAt } =

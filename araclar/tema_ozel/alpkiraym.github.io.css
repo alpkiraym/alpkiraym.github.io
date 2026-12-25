@@ -1,0 +1,9 @@
+@media (prefers-color-scheme:dark){
+.app .top{background:var(--kahraman)}.app .top .ar{color:#e8cf8f}
+.brand .mark{background:var(--kahraman)}
+.a2hs .appico{background:var(--kahraman);color:#e6c069}
+.a2hs .pri{background:var(--dugme);color:var(--dugme-yazi);border-color:var(--dugme)}
+.a2hs .steps li::before{color:#10211a}
+.yeni-tag{color:#1b1605!important}
+}
+@media (prefers-color-scheme:dark) and (max-width:1024px),(prefers-color-scheme:dark) and (hover:none) and (pointer:coarse) and (max-width:1440px){.app .top{background:none}}

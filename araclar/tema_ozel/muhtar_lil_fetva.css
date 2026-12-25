@@ -1,0 +1,4 @@
+/* TEK: bu derste kendi gece düzeni ve "tema" düğmesi var; yalnız renkler ortak palete çekilir */
+:root{--bg:#f7f3ea;--line:#e3dccb;--accent:#1f5a45;--accent-soft:#e4efe8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c17;--paper:#182a22;--ink:#efe9da;--muted:#a9b6ac;--line:#2b4338;--accent:#8fcfb2;--accent-soft:#1f3d32;--gold:#d8b45a}}
+:root[data-theme="dark"]{--bg:#0f1c17;--paper:#182a22;--ink:#efe9da;--muted:#a9b6ac;--line:#2b4338;--accent:#8fcfb2;--accent-soft:#1f3d32;--gold:#d8b45a}

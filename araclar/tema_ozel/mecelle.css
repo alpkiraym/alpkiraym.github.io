@@ -1,0 +1,8 @@
+:root{--paper:#f7f3ea;--card:#fffdf8;--line:#e3dccb;--green:#1f5a45;--green2:#2f7a5f;--gold:#9a7428;--muted:#6b665a}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--paper:#0f1c17;--paper2:#1e332a;--card:#182a22;--ink:#efe9da;--ink2:#cdd3c6;--muted:#a9b6ac;--line:#2b4338;--green:#8fcfb2;--green2:#6fb797;--gold:#d8b45a;--red:#ee9a86;--ok:#7fd3a0;--bad:#f0a08f}
+header{background:#1d3a2f}header nav button.on{background:#f4ecd8;color:#1f5a45}header .brand b,header .brand .bt,header .pb{color:#f4ecd8}.chip{filter:brightness(1.75) saturate(.8)}.crumb .pmark{background:#f4ecd8;color:#1f5a45}
+.temalist button.on{color:#10211a}.btn.ghost{background:transparent;color:var(--green);border-color:var(--green)}
+.btn:not(.ghost){border-color:var(--dugme)}
+.header .ar,.brand .ar{color:#e8cf8f}
+}

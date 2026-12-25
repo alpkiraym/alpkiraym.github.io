@@ -1,0 +1,14 @@
+/* Ortak renkler. Değişken adları derslere göre farklıdır; olmayanlar etkisizdir. */
+:root{--muted:#5d645c;--altin-yazi:#7a5c1e;--f:#1f5a45;--h:#7a4a1f;--t:#2f5f8a;--a:#7b2f3f;--kahraman:#1f5a45;--dugme:#1f5a45;--dugme-yazi:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--paper:#0f1c17;--card:#182a22;--ink:#efe9da;--muted:#a9b6ac;--line:#2b4338;--green:#8fcfb2;--green-2:#6fb797;--green-soft:#1f3d32;--gold:#d8b45a;--gold-soft:#372f1a;--red:#ee9a86;--red-soft:#42241d;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+--altin-yazi:#e6c878;--f:#8fcfb2;--h:#e2ab74;--t:#8fb8e0;--a:#eb9ea6;--kahraman:#1d3a2f;--dugme:#e0b95a;--dugme-yazi:#1b1605;color-scheme:dark}
+html .csep{color:#7d9789}
+.btn:not(.sec):not(.red):not(.ghost):not(.soft),.study-cta{background:var(--dugme);color:var(--dugme-yazi)}
+.btn:not(.sec):not(.red):not(.ghost):not(.soft):hover,.study-cta:hover{background:#ebcb7c}
+.study-cta h3,.study-cta p{color:inherit}.study-cta .ico{background:rgba(0,0,0,.12)}
+.ga .mark{background:var(--kahraman)}
+.tbl thead th,.tbl thead th b{background:var(--kahraman);color:#fbf6e8}
+mark{background:#6b5620;color:#fff}
+.row b,.explain b{color:var(--green)}
+}
