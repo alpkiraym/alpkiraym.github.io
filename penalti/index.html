@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Penaltı ve frikik</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=overlays-content">
+<meta name="description" content="İki cihazdan karşılıklı oynanan üç boyutlu penaltı ve frikik oyunu.">
+<meta property="og:title" content="Penaltı ve frikik">
+<meta property="og:description" content="Aynı bağlantıyı açın: biriniz vurur, biriniz kurtarır.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://alpkiraym.github.io/penalti/">
+<meta property="og:image" content="https://alpkiraym.github.io/penalti/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="ikon.png">
+<link rel="apple-touch-icon" href="ikon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Penaltı">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--k:#bf1722;--m:#1b48b4;--koyu:#0b1220;--ak:#f4f6f8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;margin:0;background:var(--koyu);color:var(--ak);font:600 18px/1.35 "Barlow Condensed","Arial Narrow",Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#iz{pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:46px;border-radius:6px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ust{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;margin:auto;max-width:460px;pointer-events:none}
+#tb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:#0b1220ee;border-radius:6px;overflow:hidden}
+.tk{padding:5px 10px 7px;border-left:6px solid var(--k)}
+.tk b{display:block;font-weight:800;font-size:20px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk.m{border-left:0;border-right:6px solid var(--m);text-align:right}
+.no{display:flex;gap:5px;height:12px}.tk.m .no{justify-content:flex-end}
+.no i{width:12px;height:12px;border-radius:50%;border:2px solid #ffffff70}
+.no .g{background:#37c46b;border-color:#37c46b}.no .m{background:#e2434d;border-color:#e2434d}
+#skor{align-self:center;padding:0 14px;font-weight:800;font-size:34px;line-height:1;white-space:nowrap}
+#tur{width:fit-content;margin:4px auto 0;padding:1px 12px;background:#f4f6f8;color:#0b1220;border-radius:4px;font-size:16px}
+#arac{position:absolute;top:calc(74px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+#arac button{pointer-events:auto;background:#0b1220b8;padding:0 14px}
+#buyuk{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:800;font-size:clamp(56px,17vmin,130px);line-height:1;text-shadow:0 3px 22px #000a,0 2px 3px #000c;pointer-events:none;opacity:0;transform:scale(.8);transition:.16s}
+#buyuk.on{opacity:1;transform:none}
+#tekrar{position:absolute;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--k);padding:3px 14px;border-radius:4px;font-size:20px}
+#ipucu{position:absolute;left:14px;right:14px;top:calc(126px + env(safe-area-inset-top,0px));margin:auto;width:fit-content;max-width:calc(100% - 28px);background:#0b1220d9;border-radius:6px;padding:7px 16px;text-align:center;pointer-events:none}
+#menu{position:absolute;left:0;right:0;top:0;margin:auto;max-width:480px;max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;background:#0b1220f0;border-radius:0 0 12px 12px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 18px}
+h1{margin:0 0 8px;font-weight:800;font-size:40px;line-height:1.05;overflow-wrap:anywhere}
+.sr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:10px}
+.sr button{background:#ffffff1c;line-height:1.1;padding:4px 6px}
+.sr [aria-pressed=true]{background:#f4f6f8;color:#0b1220}
+label{font-size:16px}
+input{display:block;width:100%;height:46px;border:2px solid #ffffff50;border-radius:6px;background:#ffffff12;padding:0 12px;user-select:text;-webkit-user-select:text}
+p{margin:0 0 10px}
+#link{width:100%;background:#ffffff1c;margin-bottom:8px}
+#go{position:sticky;bottom:0;width:100%;min-height:56px;background:#1f9a4d;font-weight:800;font-size:26px}
+#go:disabled{background:#4a5568}
+[hidden]{display:none!important}
+@media(max-height:480px){#ipucu{top:88px;max-width:calc(100% - 230px)}h1{font-size:26px;margin-bottom:4px}.sr{margin-bottom:6px}.sr button,#link{min-height:38px}input{height:38px}#go{min-height:44px}p{font-size:15px;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){#buyuk{transition:none}}
+</style>
+<script>
+addEventListener('securitypolicyviolation',e=>{if(/connect/.test(e.effectiveDirective||e.violatedDirective))window.KAPALI=true});
+// Oda: bağlantının sonundaki sayı. Yoksa yeni oda açılır; aynı bağlantıyı açanlar eşleşir.
+{let k=location.hash.replace(/\D/g,'');try{k=k||localStorage.getItem('penalti-oda')||''}catch(e){}
+if(k.length<6)k=String(crypto.getRandomValues(new Uint32Array(1))[0]+1e9);
+window.KOD=k;try{localStorage.setItem('penalti-oda',k);history.replaceState(null,'','#'+k)}catch(e){}
+addEventListener('hashchange',()=>location.reload())}
+</script>
+<script src="baglanti.js"></script>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Futbol sahası ve kale"></canvas>
+<canvas id="iz" aria-hidden="true"></canvas>
+<div id="ust" hidden><div id="tb"><div class="tk"><b id="n0"></b><div class="no" id="d0"></div></div><output id="skor">0 - 0</output><div class="tk m"><b id="n1"></b><div class="no" id="d1"></div></div></div><div id="tur"></div></div>
+<div id="arac" hidden><button id="ev">Menü</button><button id="snd">Ses açık</button></div>
+<div id="buyuk" role="status"></div>
+<div id="tekrar" hidden>Tekrar</div>
+<div id="ipucu" hidden></div>
+<form id="menu">
+  <h1 id="bas">Penaltı ve frikik</h1>
+  <div class="sr" id="mod"><button type="button" data-v="net">İki cihaz</button><button type="button" data-v="two">Tek cihazda iki kişi</button><button type="button" data-v="pc">Bilgisayara karşı</button></div>
+  <div class="sr" id="tip"><button type="button" data-v="kar">Karışık</button><button type="button" data-v="pen">Penaltı</button><button type="button" data-v="fri">Frikik</button></div>
+  <div class="sr"><label for="p0">Adın<input id="p0" maxlength="14" autocomplete="off"></label><label for="p1" id="a1">Mavi oyuncu<input id="p1" maxlength="14" autocomplete="off"></label></div>
+  <div class="sr" id="lvl"><button type="button" data-v="0">Kolay</button><button type="button" data-v="1">Orta</button><button type="button" data-v="2">Zor</button></div>
+  <p id="not" role="status"></p>
+  <button type="button" id="link">Bağlantıyı kopyala</button>
+  <button id="go" disabled>Yükleniyor</button>
+  <p id="nojs">Uzun süre açılmazsa bağlantıyı Safari ya da Chrome ile açın.</p>
+</form>
+<script type="module" src="oyun.js"></script>
+</body>
+</html>
